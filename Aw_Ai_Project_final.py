@@ -43,7 +43,7 @@ y_test = np.concatenate([y.numpy() for x, y in test_data])
 print(y_test[0]) # give me the lable for the first item ion the testing list
 
 plt.imshow(x_test[0])
-plt.show() 
+plt.show()
 x_train = x_train.astype('float32')
 x_test = x_test.astype('float32')
 y_train = y_train.flatten()
@@ -61,12 +61,12 @@ model = Sequential()
 model.add(layers.Conv2D(64,(5,5), activation='relu', padding='same'))
 model.add(layers.BatchNormalization())
 model.add(layers.Activation('relu'))
-model.add(layers.Dropout(0.20))
+model.add(layers.Dropout(0.50))
 
 
 model.add(layers.Conv2D(32, (3,3), padding='same'))
 model.add(layers.Activation('relu'))
-model.add(layers.Dropout(0.25))
+model.add(layers.Dropout(0.35))
 
 model.add(layers.Flatten())
 
