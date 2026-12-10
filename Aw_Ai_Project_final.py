@@ -5,14 +5,84 @@ from tensorflow.keras.layers import Dense, Flatten
 import matplotlib.pyplot as plt
 import numpy as np
 from pathlib import Path
+import os
+import numpy as np
 
-class_name = [
-    "Naruto", "Sasuke"
-]
-dataPath = Path(__file__).resolve().parent/"Training_Data"
-(x_train, y_train), (x_test, y_test) = dataPath
+# Point directly to the file, not the folder
+dataPath = "/Users/awickline872/Documents/GitHub/AI_Final_Exam_Project_TiCS_AW/Training_Data"
+
+trainPath = os.path.join(dataPath, "train")
+testPath = os.path.join(dataPath, "test")
+train_data = tf.keras.utils.image_dataset_from_directory(
+    trainPath,
+    image_size=(128,128),
+    batch_size=32
+)
+test_data = tf.keras.utils.image_dataset_from_directory(
+    testPath,
+    image_size=(128, 128),
+    batch_size=32
+)
+print("Classes:", train_data.class_names)
+
+for images, labels in test_data.take(1):
+    print("First image label:", labels[0].numpy())
+
+    # Display the first testing image
+    plt.imshow(images[0].numpy().astype("uint8"))
+    plt.show()
+# Extract training images and labels
+x_train = np.concatenate([x.numpy() for x, y in train_data])
+y_train = np.concatenate([y.numpy() for x, y in train_data])
+
+# Extract testing images and labels
+x_test = np.concatenate([x.numpy() for x, y in test_data])
+y_test = np.concatenate([y.numpy() for x, y in test_data])
+
 #confirming the data: lable pair
 print(y_test[0]) # give me the lable for the first item ion the testing list
 
-plt.imshow(x_test[0]) # show me yhr image for the first item in the testing list
-plt.show() # put the image out
+plt.imshow(x_test[0])
+plt.show() 
+x_train = x_train.astype('float32')
+x_test = x_test.astype('float32')
+y_train = y_train.flatten()
+y_test = y_test.flatten()
+print(y_test[0])
+plt.imshow(x_test[0])
+plt.show()
+
+
+
+
+model = Sequential()
+
+
+model.add(layers.Conv2D(64,(5,5), activation='relu', padding='same'))
+model.add(layers.BatchNormalization())
+model.add(layers.Activation('relu'))
+model.add(layers.Dropout(0.20))
+
+
+model.add(layers.Conv2D(32, (3,3), padding='same'))
+model.add(layers.Activation('relu'))
+model.add(layers.Dropout(0.25))
+
+model.add(layers.Flatten())
+
+
+model.add(layers.Dense(128))
+model.add(layers.BatchNormalization())
+model.add(layers.Activation('relu'))
+model.add(layers.Dropout(0.25))
+model.add(layers.Dense(10, activation='softmax'))
+
+
+model.summary()
+
+model.compile(loss="sparse_categorical_crossentropy",
+               optimizer='Adam',
+               metrics=["accuracy"])
+
+#RUN
+history = model.fit(x_train, y_train, epochs=10)
