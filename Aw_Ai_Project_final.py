@@ -11,8 +11,10 @@ import numpy as np
 # Point directly to the file, not the folder
 dataPath = "/Users/awickline872/Documents/GitHub/AI_Final_Exam_Project_TiCS_AW/Training_Data"
 
-trainPath = os.path.join(dataPath, "train")
-testPath = os.path.join(dataPath, "test")
+trainPath = "/Users/awickline872/Documents/GitHub/AI_Final_Exam_Project_TiCS_AW/Training_Data/train"
+testPath = "/Users/awickline872/Documents/GitHub/AI_Final_Exam_Project_TiCS_AW/Training_Data/test"
+
+
 train_data = tf.keras.utils.image_dataset_from_directory(
     trainPath,
     image_size=(128,128),
@@ -25,15 +27,12 @@ test_data = tf.keras.utils.image_dataset_from_directory(
 )
 print("Classes:", train_data.class_names)
 
-for images, labels in test_data.take(1):
-    print("First image label:", labels[0].numpy())
 
-    # Display the first testing image
-    plt.imshow(images[0].numpy().astype("uint8"))
-    plt.show()
 # Extract training images and labels
 x_train = np.concatenate([x.numpy() for x, y in train_data])
 y_train = np.concatenate([y.numpy() for x, y in train_data])
+# the np.concatenate function combines arrays together
+# the X.numpy tells in to only get the x and the for loop goes through the test data an gets the stuff
 
 # Extract testing images and labels
 x_test = np.concatenate([x.numpy() for x, y in test_data])
@@ -82,7 +81,10 @@ model.summary()
 
 model.compile(loss="sparse_categorical_crossentropy",
                optimizer='Adam',
-               metrics=["accuracy"])
+               metrics=[
+                   "accuracy"
+
+                        ])
 
 #RUN
-history = model.fit(x_train, y_train, epochs=10)
+history = model.fit(x_train, y_train,epochs=10)
