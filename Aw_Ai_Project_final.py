@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 import os
 import numpy as np
+import pandas as pd
 
 
 # Point directly to the file, not the folder
@@ -88,10 +89,11 @@ model.compile(loss="sparse_categorical_crossentropy",
 
                         ])
 
-print(model.compute_mask)
+
 #RUN
 history = model.fit(x_train, y_train,epochs=10)
 
 accuracies = history.history["accuracy"]
 plt.plot(accuracies)
+
 plt.show()
